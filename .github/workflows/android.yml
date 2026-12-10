@@ -8,8 +8,7 @@ jobs:
       - name: Unzip project
         run: |
           unzip -o notline-android-starter.zip -d temp
-          shopt -s dotglob
-          mv temp/*/ . 2>/dev/null || mv temp/* .
+          cp -a temp/. .
           rm -rf temp notline-android-starter.zip
       - uses: actions/setup-java@v4
         with:
